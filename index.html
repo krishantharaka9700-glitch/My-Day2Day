@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>my daya to day</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="my daya to day" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cpath d='M52 94l24 24 52-52' fill='none' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cpath d='M52 94l24 24 52-52' fill='none' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22my%20daya%20to%20day%22%2C%22short_name%22%3A%22my%20daya%20to%20day%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f5f7fb%22%2C%22theme_color%22%3A%22%234f46e5%22%2C%22start_url%22%3A%22.%22%7D" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-main: 'Noto Sans Sinhala', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    html, body {
+      font-family: var(--font-main);
+      background: #f5f7fb;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    header {
+      padding-top: env(safe-area-inset-top);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid #e2e8f0;
+    }
+    .tab-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    }
+    .filter-pill.active {
+      background: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+    .task-done .task-title {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+    .task-done {
+      background: #f8fafc;
+      opacity: 0.78;
+    }
+    .active-now-card {
+      border-left: 4px solid #10b981;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.22s ease-out;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen pb-20 sm:pb-10">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white shadow-sm shrink-0">
+          <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 truncate">my daya to day</h1>
+          <p id="liveClockText" class="text-xs text-slate-500 truncate">--:-- • --</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="iosInstallBtn" type="button" title="Install on iPhone / iOS"
+          class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-xs font-semibold text-indigo-700 transition">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">iOS App</span>
+        </button>
+        <button id="notifToggleBtn" type="button" title="Alerts Toggle"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+          <i data-lucide="bell" class="w-4 h-4 text-slate-500"></i>
+          <span class="hidden sm:inline" id="notifLabel">Alerts Off</span>
+        </button>
+        <button id="openAddModalBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>අලුත් වැඩක්</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-5xl mx-auto px-4 pb-3 flex items-center gap-2 overflow-x-auto hide-scrollbar">
+      <button type="button" data-tab="schedule" class="tab-btn active whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 transition flex items-center gap-1.5">
+        <i data-lucide="clock" class="w-4 h-4"></i> දෛනික කාලසටහන
+      </button>
+      <button type="button" data-tab="study" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 transition flex items-center gap-1.5">
+        <i data-lucide="book-open-check" class="w-4 h-4"></i> Study Plan
+      </button>
+      <button type="button" data-tab="special" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 transition flex items-center gap-1.5">
+        <i data-lucide="bookmark-check" class="w-4 h-4"></i> විශේෂ වැඩ & හෙට
+      </button>
+      <button type="button" data-tab="focus" class="tab-btn whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 transition flex items-center gap-1.5">
+        <i data-lucide="sparkles" class="w-4 h-4"></i> අවධානය & මනස
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-5">
+    <!-- Top Summary Strip -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- Active Now Card -->
+      <div class="md:col-span-2 rounded-2xl p-4 sm:p-5 border border-emerald-200 active-now-card shadow-sm flex flex-col justify-between gap-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> දැන් කළ යුතු දේ
+            </span>
+            <h2 id="nowTaskTitle" class="mt-2 text-base sm:text-lg font-bold text-slate-900">කාලසටහන පූරණය වෙමින්...</h2>
+            <p id="nowTaskTime" class="text-xs font-medium text-emerald-800 mt-0.5"></p>
+          </div>
+          <button id="nowTaskDoneBtn" type="button" class="shrink-0 hidden px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+            ✓ ඉවරයි
+          </button>
+        </div>
+        <p id="nowTaskNote" class="text-xs sm:text-sm text-slate-700"></p>
+      </div>
+
+      <!-- Daily Progress Card -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide">අද ප්‍රගතිය</p>
+            <p id="progressStats" class="text-2xl font-extrabold text-slate-900 mt-1">0%</p>
+          </div>
+          <div class="text-right">
+            <input id="activeDateInput" type="date" aria-label="Active Date"
+              class="text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <p id="progressCount" class="text-[11px] text-slate-500 mt-1">0 / 0 වැඩ</p>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: SCHEDULE -->
+    <section id="tab-schedule" class="space-y-4 animate-fade">
+      <!-- Category Filters + Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="filterContainer" class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1">
+          <button type="button" data-filter="all" class="filter-pill active px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-semibold text-slate-700 whitespace-nowrap transition">සියල්ල</button>
+          <button type="button" data-filter="study" class="filter-pill px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-semibold text-slate-700 whitespace-nowrap transition">පාඩම්</button>
+          <button type="button" data-filter="work" class="filter-pill px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-semibold text-slate-700 whitespace-nowrap transition">වැඩ</button>
+          <button type="button" data-filter="health" class="filter-pill px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-semibold text-slate-700 whitespace-nowrap transition">කෑම & ව්‍යායාම</button>
+          <button type="button" data-filter="mind" class="filter-pill px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-semibold text-slate-700 whitespace-nowrap transition">මනස & නින්ද</button>
+          <button type="button" data-filter="special" class="filter-pill px-3 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-semibold text-slate-700 whitespace-nowrap transition">විශේෂ</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="exportIcsBtn" type="button" class="px-3 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-xs font-semibold text-indigo-700 inline-flex items-center gap-1 transition">
+            <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i> .ics Alarm Export
+          </button>
+          <button id="exportBtn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 inline-flex items-center gap-1 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Backup
+          </button>
+          <button id="resetDayBtn" type="button" class="px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700 inline-flex items-center gap-1 transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Task List -->
+      <div id="scheduleList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- TAB: STUDY PLAN (REPEAT SUBJECTS) -->
+    <section id="tab-study" class="hidden space-y-5 animate-fade">
+      <!-- Exam Countdown & Header -->
+      <div class="glass-card rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-indigo-600"></i>
+            Repeat Subjects — සති 4ක Study Plan
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">SOCI 18214, SOCI 18224, SOCI 28224, HIST 28214, HIST 28224</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="text-right">
+            <label for="examDateInput" class="block text-[11px] font-semibold text-slate-500">Exam දිනය</label>
+            <input id="examDateInput" type="date" class="text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div id="examCountdownBadge" class="px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-bold text-indigo-700">
+            Exam දිනය තෝරන්න
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Subject 4-Week Trackers -->
+      <div id="subjectTrackerGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- Weekly Rotation Summary -->
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-3">
+        <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="repeat" class="w-4 h-4 text-emerald-600"></i>
+          සතිපතා පාඩම් වාර (8:45–10:45 AM & 4:30–6:00 PM)
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 pr-3 font-semibold">දිනය</th>
+                <th class="py-2 pr-3 font-semibold">උදේ (8:45–10:45)</th>
+                <th class="py-2 font-semibold">සවස (4:30–6:00)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr><td class="py-2 pr-3 font-semibold">සඳුදා</td><td class="py-2 pr-3">SOCI 18214</td><td class="py-2">HIST 28214</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">අඟහරුවාදා</td><td class="py-2 pr-3">SOCI 18224</td><td class="py-2">HIST 28224</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">බදාදා</td><td class="py-2 pr-3">SOCI 28224</td><td class="py-2">SOCI 18214</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">බ්‍රහස්පතින්දා</td><td class="py-2 pr-3">HIST 28214</td><td class="py-2">SOCI 18224</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">සිකුරාදා</td><td class="py-2 pr-3">HIST 28224</td><td class="py-2">SOCI 28224</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">සෙනසුරාදා</td><td class="py-2 pr-3">SOCI Past Papers</td><td class="py-2">HIST Past Papers</td></tr>
+              <tr><td class="py-2 pr-3 font-semibold">ඉරිදා</td><td class="py-2 pr-3">අමාරු කොටස්</td><td class="py-2">ඊළඟ සතියේ සැලැස්ම</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SPECIAL & TOMORROW -->
+    <section id="tab-special" class="hidden space-y-5 animate-fade">
+      <!-- Tomorrow's Plan Box (11:00 PM routine) -->
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="moon-star" class="w-5 h-5 text-indigo-600"></i>
+              හෙට කරන්න ඕන වැඩ (රාත්‍රී 11:00 සැලැස්ම)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">නිදාගන්න කලින් පහුවදාට කරන්න ඕන වැදගත් වැඩ මෙතන ලියා තබන්න.</p>
+          </div>
+        </div>
+
+        <form id="tomorrowForm" class="flex flex-col sm:flex-row gap-2">
+          <input id="tomorrowInput" type="text" placeholder="උදා: Piyapath slides ටික හදන්න, කඩෙන් බඩු ගන්න..."
+            class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shrink-0 transition">
+            + එකතු කරන්න
+          </button>
+        </form>
+
+        <ul id="tomorrowList" class="space-y-2"></ul>
+      </div>
+
+      <!-- Upcoming Special Events -->
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="calendar-heart" class="w-5 h-5 text-rose-500"></i>
+              ඉදිරි විශේෂ වැඩ (Upcoming)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">ඔයාගේ කාලසටහනට එකතු කළ විශේෂ දින සහ වැඩ.</p>
+          </div>
+          <button id="addSpecialQuickBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 transition">
+            + විශේෂ වැඩක්
+          </button>
+        </div>
+
+        <div id="upcomingSpecialList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Import Backup -->
+      <div class="glass-card rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs text-slate-600">
+          කලින් Download කරපු Backup file එකක් Restore කරන්න ඕන නම් මෙතනින් Import කරන්න.
+        </div>
+        <label class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer transition">
+          Import Backup (JSON)
+          <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+    </section>
+
+    <!-- TAB 3: FOCUS & WELLNESS -->
+    <section id="tab-focus" class="hidden space-y-5 animate-fade">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- DND Focus Timer -->
+        <div class="glass-card rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="timer" class="w-5 h-5 text-indigo-600"></i>
+              Focus Timer (DND / විනාඩි 5 නීතිය)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">කම්මැලි හිතුණොත් "විනාඩි 5" තෝරලා පටන් ගන්න. දුරකථනය Silent කරන්න.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-mins="5" class="timer-preset px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-semibold text-amber-800 transition">විනාඩි 5 (කම්මැලිකමට)</button>
+            <button type="button" data-mins="25" class="timer-preset px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-xs font-semibold text-indigo-800 transition">විනාඩි 25</button>
+            <button type="button" data-mins="45" class="timer-preset px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold text-emerald-800 transition">විනාඩි 45 (පාඩම්)</button>
+          </div>
+
+          <div class="py-4 text-center bg-slate-50 rounded-2xl border border-slate-200">
+            <div id="timerDisplay" class="text-5xl font-extrabold tracking-tight text-slate-900 tabular-nums">45:00</div>
+            <p id="timerStatus" class="text-xs text-slate-500 mt-1">සූදානම්</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="timerStartBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">Start</button>
+            <button id="timerPauseBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-sm font-semibold transition">Pause</button>
+            <button id="timerResetBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">Reset</button>
+          </div>
+        </div>
+
+        <!-- Water & Meal Control -->
+        <div class="glass-card rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="droplets" class="w-5 h-5 text-sky-500"></i>
+              වතුර & කෑම පාලනය
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">කෑමට විනාඩි 15කට කලින් වතුර වීදුරුවක් බොන්න.</p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-sm font-bold text-sky-900">අද වතුර වීදුරු</span>
+              <span id="waterCountLabel" class="text-lg font-extrabold text-sky-700">0 / 8</span>
+            </div>
+            <div id="waterDrops" class="grid grid-cols-8 gap-1.5 mb-3"></div>
+            <div class="flex items-center gap-2">
+              <button id="waterMinusBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-sky-200 text-sky-800 font-bold text-sm hover:bg-sky-100 transition">−</button>
+              <button id="waterPlusBtn" type="button" class="flex-1 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm transition">+ වීදුරුවක් බිව්වා</button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <p class="text-xs font-semibold text-slate-600">අද ආහාර පාලන Checkpoints:</p>
+            <div id="mealChecks" class="grid grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notification & Wake-Up Alarm Center -->
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="alarm-clock" class="w-5 h-5 text-rose-500"></i>
+              Notification & Wake-Up Alarm
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">App එක Open තියෙන වෙලාවට වැඩේ වෙලාවටම Alarm Ring වෙනවා. Lock-screen alarms සඳහා .ics Export කරලා iPhone/Google Calendar එකට දාන්න.</p>
+          </div>
+          <button id="testAlarmBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="volume-2" class="w-4 h-4"></i> Test Alarm
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <label for="wakeAlarmTimeInput" class="block text-xs font-semibold text-slate-600">අවදිවීමේ Alarm වේලාව</label>
+            <input id="wakeAlarmTimeInput" type="time" value="06:45" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-rose-400" />
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <label for="alarmOffsetSelect" class="block text-xs font-semibold text-slate-600">කලින් මතක් කරන්න</label>
+            <select id="alarmOffsetSelect" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400">
+              <option value="0">හරියටම වෙලාවට (0 min)</option>
+              <option value="5">විනාඩි 5කට කලින්</option>
+              <option value="10">විනාඩි 10කට කලින්</option>
+            </select>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-semibold text-slate-700">Wake-Up Alarm</p>
+              <p id="wakeAlarmStatus" class="text-[11px] text-slate-500">Off</p>
+            </div>
+            <button id="wakeAlarmToggleBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold transition">Off</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overthinking / Sadness Journal -->
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="feather" class="w-5 h-5 text-emerald-600"></i>
+            සිත සන්සුන් කිරීම & අධික කල්පනාව ලියන්න (Daily Journal)
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">හිතේ දුකක් හෝ බරක් දැනුණම ඔළුව ඇතුළේ කැරකෙන්න නොදී මෙතන ලියන්න. ස්වයංක්‍රීයව Save වෙනවා.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="journalMind" class="text-xs font-semibold text-slate-700">අද හිතේ තියෙන දේ / කල්පනා වෙන දේ:</label>
+            <textarea id="journalMind" rows="4" placeholder="මට අද මෙහෙම හිතෙනවා... මේක මට වෙනස් කරන්න පුළුවන්ද?"
+              class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white resize-none"></textarea>
+          </div>
+          <div class="space-y-1.5">
+            <label for="journalGood" class="text-xs font-semibold text-slate-700">අද දවසේ හොඳ දේවල් 3ක්:</label>
+            <textarea id="journalGood" rows="4" placeholder="1. ...&#10;2. ...&#10;3. ..."
+              class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white resize-none"></textarea>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span id="journalSavedMsg">සටහන් මෙම උපාංගයේ සුරැකේ.</span>
+          <span class="italic">ගැඹුරින් හුස්ම 5ක් ගන්න 🌿</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add / Edit Task Modal -->
+  <div id="taskModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-slate-200 overflow-hidden animate-fade">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="modalTitle" class="text-base font-bold text-slate-900">අලුත් වැඩක් එකතු කරන්න</h3>
+        <button id="closeModalBtn" type="button" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="taskForm" class="p-5 space-y-3.5">
+        <input type="hidden" id="editTaskId" />
+        <div>
+          <label for="taskTitleInput" class="block text-xs font-semibold text-slate-700 mb-1">වැඩේ නම</label>
+          <input id="taskTitleInput" type="text" required placeholder="උදා: පාඩම් වැඩ / Meeting"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="taskStartInput" class="block text-xs font-semibold text-slate-700 mb-1">ආරම්භක වේලාව</label>
+            <input id="taskStartInput" type="time" required
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="taskEndInput" class="block text-xs font-semibold text-slate-700 mb-1">අවසන් වේලාව</label>
+            <input id="taskEndInput" type="time" required
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="taskCategoryInput" class="block text-xs font-semibold text-slate-700 mb-1">වර්ගය</label>
+            <select id="taskCategoryInput"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+              <option value="study">පාඩම්</option>
+              <option value="work">වැඩ</option>
+              <option value="health">කෑම & ව්‍යායාම</option>
+              <option value="mind">මනස & නින්ද</option>
+              <option value="special">විශේෂ</option>
+            </select>
+          </div>
+          <div>
+            <label for="taskDateInput" class="block text-xs font-semibold text-slate-700 mb-1">දිනය (හිස් නම් හැමදාම)</label>
+            <input id="taskDateInput" type="date"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div>
+          <label for="taskNoteInput" class="block text-xs font-semibold text-slate-700 mb-1">කෙටි උපදෙස් / සටහන</label>
+          <input id="taskNoteInput" type="text" placeholder="උදා: Phone DND දාන්න"
+            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancelModalBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50">අවලංගු</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-sm font-semibold text-white">සුරකින්න</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Reset Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-xl border border-slate-200 p-5 space-y-4 animate-fade">
+      <h3 class="text-base font-bold text-slate-900">අද සම්පූර්ණ කළ සලකුණු ඉවත් කරන්නද?</h3>
+      <p class="text-xs text-slate-600">මේකෙන් ඔයාගේ කාලසටහනේ වැඩ මැකෙන්නේ නෑ; තෝරාගත් දවසේ ටික් (✓) ටික විතරක් අලුතින් පටන් ගන්න Reset වෙනවා.</p>
+      <div class="flex justify-end gap-2">
+        <button id="cancelConfirmBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">එපා</button>
+        <button id="yesConfirmBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-semibold text-white">Reset කරන්න</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS Install Guide Modal -->
+  <div id="iosModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-xl border border-slate-200 p-5 space-y-4 animate-fade">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="smartphone" class="w-5 h-5 text-indigo-600"></i> iPhone (iOS) එකේ Install කරන්න
+        </h3>
+        <button id="closeIosModalBtn" type="button" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <ol class="text-xs sm:text-sm text-slate-700 space-y-2.5 list-decimal pl-5">
+        <li>මේ HTML file එක <strong>GitHub Pages</strong> හෝ <strong>Netlify</strong> වගේ තැනකට Upload කරලා <strong>https://</strong> Link එකක් හදාගන්න.</li>
+        <li>ඒ Link එක ඔයාගේ iPhone එකේ <strong>Safari</strong> Browser එකෙන් Open කරන්න.</li>
+        <li>පහළ තියෙන <strong>Share</strong> (↑) icon එක Tap කරන්න.</li>
+        <li><strong>"Add to Home Screen"</strong> තෝරලා <strong>Add</strong> ඔබන්න — <strong>my daya to day</strong> app icon එකක් විදියට Home Screen එකට එයි!</li>
+      </ol>
+      <div class="flex justify-end">
+        <button id="okIosModalBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white">හරි, තේරුණා</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Alarm Ringing Modal -->
+  <div id="alarmRingModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl border-2 border-rose-400 p-6 text-center space-y-4 animate-fade">
+      <div class="w-16 h-16 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center animate-bounce">
+        <i data-lucide="alarm-clock" class="w-8 h-8"></i>
+      </div>
+      <div>
+        <p id="alarmRingTime" class="text-xs font-bold uppercase tracking-wider text-rose-600">ALARM</p>
+        <h3 id="alarmRingTitle" class="text-xl font-extrabold text-slate-900 mt-1">වෙලාව හරි!</h3>
+        <p id="alarmRingBody" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
+      </div>
+      <div class="flex gap-2.5 pt-2">
+        <button id="alarmSnoozeBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-sm font-bold transition">Snooze 5m</button>
+        <button id="alarmDismissBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition">Stop Alarm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-lg"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'my_daya_to_day_v1';
+
+      const CATEGORY_META = {
+        study:   { label: 'පාඩම්', badge: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
+        work:    { label: 'වැඩ', badge: 'bg-sky-100 text-sky-800 border-sky-200' },
+        health:  { label: 'කෑම & ව්‍යායාම', badge: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+        mind:    { label: 'මනස & නින්ද', badge: 'bg-violet-100 text-violet-800 border-violet-200' },
+        special: { label: 'විශේෂ', badge: 'bg-rose-100 text-rose-800 border-rose-200' }
+      };
+
+      const MEAL_CHECK_ITEMS = [
+        { id: 'breakfast', label: 'උදේ කෑම පාලනය' },
+        { id: 'lunch_plate', label: 'දවල්: ½ එළවළු' },
+        { id: 'light_dinner', label: 'රාත්‍රී සැහැල්ලු කෑම' },
+        { id: 'low_sugar', label: 'සීනි / තෙල් අඩු කළා' }
+      ];
+
+      function getTodayISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      const DEFAULT_TASKS = [
+        { id: 't1',  start: '06:45', end: '07:15', title: 'අවදිවීම හා සූදානම් වීම (No Phone)', category: 'mind',    note: 'වතුර වීදුරුවක් බොන්න, ඇඳ අස් කරන්න. පළමු විනාඩි 30 තුළ දුරකථනය අතට ගන්න එපා.', date: '' },
+        { id: 't2',  start: '07:15', end: '07:45', title: 'උදෑසන ව්‍යායාම', category: 'health',  note: 'ඇවිදීම, Stretching හෝ සරල ව්‍යායාම. කම්මැලි හිතුණොත් විනාඩි 5කින් පටන් ගන්න.', date: '' },
+        { id: 't3',  start: '07:45', end: '08:00', title: 'පියාපත් Catering බඩු ලැයිස්තුව WhatsApp කරන්න', category: 'special', note: 'හෙට උදේම WhatsApp කරන්න.', date: '2026-12-22' },
+        { id: 't4',  start: '08:00', end: '08:30', title: 'උදෑසන ආහාරය (කෑම පාලනය)', category: 'health',  note: 'පෝෂ්‍යදායී, පාලිත ආහාර ප්‍රමාණයක්. කෑමට පෙර වතුර වීදුරුවක් බොන්න.', date: '' },
+        { id: 't5',  start: '08:45', end: '10:45', title: 'පාඩම් වැඩ - 1 වාරය (DND Mode)', category: 'study',   note: 'විනාඩි 45 පාඩම් + විනාඩි 5 විවේකය. දුරකථනය Silent කර ඈතින් තබන්න.', date: '' },
+        { id: 't6',  start: '10:45', end: '11:00', title: 'Daily Emails පරීක්ෂා කිරීම', category: 'work',    note: 'වැදගත් Emails බලා පිළිතුරු දෙන්න.', date: '' },
+        { id: 't7',  start: '11:00', end: '13:00', title: 'දවසේ වැඩ / ව්‍යාපෘති', category: 'work',    note: 'වැදගත්ම වැඩ 3 මුලින් කරන්න.', date: '' },
+        { id: 't8',  start: '13:00', end: '13:45', title: 'දහවල් ආහාරය (කෑම පාලනය)', category: 'health',  note: 'පිඟානේ භාගයක් එළවළු/කොළ, කාලක් ප්‍රෝටීන්, කාලක් බත්.', date: '' },
+        { id: 't9',  start: '13:45', end: '14:30', title: 'ටයිප්සෙටින් වැඩ (Typesetting)', category: 'work',    note: 'මේ දිනවල තියෙන Typesetting වැඩය සිදු කිරීම.', date: '' },
+        { id: 't10', start: '14:30', end: '16:00', title: 'අලුත් දෙයක් ඉගෙනීම', category: 'study',   note: 'අලුත් කුසලතාවක්, පාඨමාලාවක්, භාෂාවක් හෝ පොතක්.', date: '' },
+        { id: 't11', start: '16:30', end: '18:00', title: 'පාඩම් වැඩ - 2 වාරය (DND Mode)', category: 'study',   note: 'පුනරීක්ෂණය සහ සටහන් සකස් කිරීම.', date: '' },
+        { id: 't12', start: '18:00', end: '18:45', title: 'සවස ඇවිදීම / මනස සැහැල්ලු කිරීම', category: 'health',  note: 'එළිමහනේ ටිකක් ඇවිදින්න. දුක හා අධික කල්පනාව අඩු කරන්න හොඳම වෙලාව.', date: '' },
+        { id: 's_int', start: '18:00', end: '19:00', title: 'Interview', category: 'special', note: 'හවස 6.00ට Interview එක — විනාඩි 10–15කට කලින් ලෑස්ති වෙලා ඉන්න.', date: '2026-12-22' },
+        { id: 't13', start: '18:45', end: '19:30', title: 'Facebook Page Posts හදලා දැමීම', category: 'work',    note: 'Facebook Page වලට Posts හදලා Upload කිරීම.', date: '' },
+        { id: 't14', start: '19:30', end: '20:15', title: 'රාත්‍රී ආහාරය (සැහැල්ලු ආහාර)', category: 'health',  note: 'බත් හා පැණි රස අඩු කර සැහැල්ලු ආහාරයක් ගන්න.', date: '' },
+        { id: 't15', start: '20:15', end: '21:00', title: 'දුරකථන / Notifications කාලය', category: 'mind',    note: 'WhatsApp, YouTube, Social Media බලන්න වෙන් කළ වෙලාව.', date: '' },
+        { id: 't16', start: '21:00', end: '23:00', title: 'ලෙක්චර්ස් / සවස අධ්‍යයනය', category: 'study',   note: 'ලෙක්චර්ස් තියෙන දිනවල ඊට සම්බන්ධ වෙන්න. නැතිනම් පුනරීක්ෂණය / විවේකය.', date: '' },
+        { id: 't17', start: '23:00', end: '23:45', title: 'හෙට වැඩ සැලසුම් කිරීම & නින්දට සූදානම', category: 'mind',    note: 'පහුවදා වැඩ ලියන්න, හිතේ දේවල් Journal එකේ ලියන්න, දුරකථනය ඈතින් තබන්න.', date: '' },
+        { id: 't18', start: '23:45', end: '06:45', title: 'නින්ද (පැය 7)', category: 'mind',    note: 'ලෙක්චර්ස් නැති දිනවල කලින්ම නිදාගන්න පුළුවන්.', date: '' },
+        { id: 's_col', start: '16:00', end: '18:30', title: 'කොළඹ යාම (Van Document වැඩේට)', category: 'special', note: '28 වෙනිදා නාරාහේන්පිට Van Document Transaction වැඩේට.', date: '2026-12-27' },
+        { id: 's_nar', start: '09:13', end: '10:30', title: 'Van Document Transaction - නාරාහේන්පිට', category: 'special', note: 'අවශ්‍ය සියලු ලිපිගොනු රැගෙන යන්න.', date: '2026-12-28' }
+      ];
+
+      function defaultState() {
+        return {
+          tasks: DEFAULT_TASKS.map(t => ({ ...t })),
+          completedByDate: {},
+          waterByDate: {},
+          mealsByDate: {},
+          journalByDate: {},
+          tomorrowItems: [
+            { id: 'tm1', text: 'පියාපත් Catering බඩු ලැයිස්තුව WhatsApp කරන්න', done: false },
+            { id: 'tm2', text: 'Interview එකට අවශ්‍ය දේවල් ලෑස්ති කරගන්න', done: false }
+          ],
+          alertsEnabled: false,
+          alarmOffsetMins: 0,
+          wakeAlarmEnabled: false,
+          wakeAlarmTime: '06:45',
+          examDate: '',
+          studyProgress: {
+            'SOCI 18214': [false, false, false, false],
+            'SOCI 18224': [false, false, false, false],
+            'SOCI 28224': [false, false, false, false],
+            'HIST 28214': [false, false, false, false],
+            'HIST 28224': [false, false, false, false]
+          },
+          notifiedMap: {}
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return { ...defaultState(), ...parsed };
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // ignore storage limits
+        }
+      }
+
+      let state = loadState();
+      let activeDate = getTodayISO();
+      let activeFilter = 'all';
+      let activeTab = 'schedule';
+
+      // Timer state
+      let timerTotalSec = 45 * 60;
+      let timerRemainSec = 45 * 60;
+      let timerInterval = null;
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function playChime() {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.18);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.65);
+        } catch (e) {
+          // ignore audio blocked
+        }
+      }
+
+      function toMinutes(hhmm) {
+        const [h, m] = (hhmm || '00:00').split(':').map(Number);
+        return h * 60 + m;
+      }
+
+      function format12h(hhmm) {
+        const [hRaw, m] = (hhmm || '00:00').split(':').map(Number);
+        const suffix = hRaw >= 12 ? 'PM' : 'AM';
+        const h = hRaw % 12 || 12;
+        return `${h}:${String(m).padStart(2, '0')} ${suffix}`;
+      }
+
+      function isTaskActiveAtMinutes(task, mins) {
+        const s = toMinutes(task.start);
+        const e = toMinutes(task.end);
+        if (e > s) return mins >= s && mins < e;
+        // crosses midnight
+        return mins >= s || mins < e;
+      }
+
+      function getTasksForDate(dateStr) {
+        return state.tasks
+          .filter(t => !t.date || t.date === dateStr)
+          .sort((a, b) => toMinutes(a.start) - toMinutes(b.start));
+      }
+
+      function getDoneSet(dateStr) {
+        return new Set(state.completedByDate[dateStr] || []);
+      }
+
+      function toggleTaskDone(taskId) {
+        const arr = new Set(state.completedByDate[activeDate] || []);
+        if (arr.has(taskId)) arr.delete(taskId);
+        else arr.add(taskId);
+        state.completedByDate[activeDate] = Array.from(arr);
+        saveState();
+        renderAll();
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function renderClockAndNowBanner() {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+        const dateStr = now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+        document.getElementById('liveClockText').textContent = `${timeStr} • ${dateStr}`;
+
+        const todayISO = getTodayISO();
+        const nowMins = now.getHours() * 60 + now.getMinutes();
+        const todayTasks = getTasksForDate(todayISO);
+        // Prefer special task if overlapping
+        const activeMatches = todayTasks.filter(t => isTaskActiveAtMinutes(t, nowMins));
+        const current = activeMatches.find(t => t.category === 'special') || activeMatches[0];
+
+        const titleEl = document.getElementById('nowTaskTitle');
+        const timeEl = document.getElementById('nowTaskTime');
+        const noteEl = document.getElementById('nowTaskNote');
+        const doneBtn = document.getElementById('nowTaskDoneBtn');
+
+        if (current) {
+          titleEl.textContent = current.title;
+          timeEl.textContent = `${format12h(current.start)} – ${format12h(current.end)}`;
+          noteEl.textContent = current.note || 'අවධානයෙන් වැඩය සිදු කරන්න.';
+          const isDone = getDoneSet(todayISO).has(current.id);
+          doneBtn.classList.remove('hidden');
+          doneBtn.textContent = isDone ? '✓ සම්පූර්ණයි' : '✓ ඉවරයි';
+          doneBtn.onclick = () => {
+            const prev = activeDate;
+            activeDate = todayISO;
+            document.getElementById('activeDateInput').value = todayISO;
+            toggleTaskDone(current.id);
+            activeDate = prev;
+            if (prev === todayISO) renderAll();
+          };
+
+          // In-app repeating alarm alert (respects early offset!)
+          const offset = Number(state.alarmOffsetMins || 0);
+          todayTasks.forEach(t => {
+            const startMins = toMinutes(t.start);
+            const triggerMins = (startMins - offset + 1440) % 1440;
+            const notifyKey = `${todayISO}_${t.id}_${offset}`;
+            if (state.alertsEnabled && nowMins === triggerMins && !state.notifiedMap[notifyKey]) {
+              state.notifiedMap[notifyKey] = true;
+              saveState();
+              triggerAlarmModal(t.title, `${format12h(t.start)} – ${format12h(t.end)}${offset ? ` (විනාඩි ${offset}කින්)` : ''}`, t.note || 'අවධානයෙන් වැඩය පටන් ගන්න.');
+            }
+          });
+          // Dedicated Wake-up alarm
+          if (state.wakeAlarmEnabled && nowMins === toMinutes(state.wakeAlarmTime || '06:45')) {
+            const wkKey = `${todayISO}_wake_${state.wakeAlarmTime}`;
+            if (!state.notifiedMap[wkKey]) {
+              state.notifiedMap[wkKey] = true;
+              saveState();
+              triggerAlarmModal('සුභ උදෑසනක්! අවදිවෙන්න ☀️', `${format12h(state.wakeAlarmTime || '06:45')}`, 'වතුර වීදුරුවක් බොන්න, ඇඳ අස් කරන්න. පළමු විනාඩි 30 තුළ Phone එක Scroll කරන්න එපා.');
+            }
+          }
+        } else {
+          titleEl.textContent = 'කෙටි විවේකයක්!';
+          timeEl.textContent = 'ඊළඟ කාර්යයට සූදානම් වෙන්න';
+          noteEl.textContent = 'වතුර වීදුරුවක් බීලා, මඳක් හුස්ම ගන්න.';
+          doneBtn.classList.add('hidden');
+        }
+      }
+
+      function renderSchedule() {
+        const allForDate = getTasksForDate(activeDate);
+        const doneSet = getDoneSet(activeDate);
+
+        // Progress
+        const total = allForDate.length;
+        const doneCount = allForDate.filter(t => doneSet.has(t.id)).length;
+        const pct = total ? Math.round((doneCount / total) * 100) : 0;
+        document.getElementById('progressStats').textContent = `${pct}%`;
+        document.getElementById('progressCount').textContent = `${doneCount} / ${total} වැඩ`;
+        document.getElementById('progressBar').style.width = `${pct}%`;
+
+        // Filter
+        const filtered = activeFilter === 'all'
+          ? allForDate
+          : allForDate.filter(t => t.category === activeFilter);
+
+        const listEl = document.getElementById('scheduleList');
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="glass-card rounded-2xl p-8 text-center text-sm text-slate-500">මේ කාණ්ඩය යටතේ වැඩ නැහැ. "+ අලුත් වැඩක්" button එකෙන් එකතු කරන්න.</div>`;
+          return;
+        }
+
+        const now = new Date();
+        const isToday = activeDate === getTodayISO();
+        const nowMins = now.getHours() * 60 + now.getMinutes();
+
+        listEl.innerHTML = filtered.map(task => {
+          const isDone = doneSet.has(task.id);
+          const isNow = isToday && isTaskActiveAtMinutes(task, nowMins);
+          const meta = CATEGORY_META[task.category] || CATEGORY_META.work;
+          return `
+            <div class="glass-card rounded-2xl p-3.5 sm:p-4 shadow-sm flex items-start gap-3 transition ${isDone ? 'task-done' : ''} ${isNow ? 'ring-2 ring-emerald-400 border-emerald-300' : ''}">
+              <button type="button" data-action="toggle" data-id="${escapeHtml(task.id)}" aria-label="Toggle complete"
+                class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition ${isDone ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 hover:border-indigo-500 bg-white'}">
+                ${isDone ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}
+              </button>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md tabular-nums">
+                    ${format12h(task.start)} – ${format12h(task.end)}
+                  </span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${meta.badge}">
+                    ${meta.label}
+                  </span>
+                  ${task.date ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">${escapeHtml(task.date)}</span>` : ''}
+                  ${isNow ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">NOW</span>` : ''}
+                </div>
+                <h3 class="task-title text-sm sm:text-base font-bold text-slate-900 mt-1.5 leading-snug">${escapeHtml(task.title)}</h3>
+                ${task.note ? `<p class="text-xs text-slate-600 mt-1">${escapeHtml(task.note)}</p>` : ''}
+              </div>
+
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-action="edit" data-id="${escapeHtml(task.id)}" title="Edit"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-action="delete" data-id="${escapeHtml(task.id)}" title="Delete"
+                  class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderSpecialTab() {
+        // Tomorrow items
+        const tmEl = document.getElementById('tomorrowList');
+        if (!state.tomorrowItems.length) {
+          tmEl.innerHTML = `<li class="text-xs text-slate-400 py-2">හෙට වැඩ තාම ලියලා නැහැ. ඉහතින් එකතු කරන්න.</li>`;
+        } else {
+          tmEl.innerHTML = state.tomorrowItems.map(item => `
+            <li class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <button type="button" data-tm-toggle="${escapeHtml(item.id)}"
+                class="w-5 h-5 rounded-md border-2 flex items-center justify-center shrink-0 transition ${item.done ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 bg-white'}">
+                ${item.done ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+              </button>
+              <span class="flex-1 text-sm ${item.done ? 'line-through text-slate-400' : 'text-slate-800'}">${escapeHtml(item.text)}</span>
+              <button type="button" data-tm-del="${escapeHtml(item.id)}" class="p-1 text-slate-400 hover:text-rose-600 transition">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </li>
+          `).join('');
+        }
+
+        // Upcoming special events
+        const specialTasks = state.tasks
+          .filter(t => t.date)
+          .sort((a, b) => a.date.localeCompare(b.date) || toMinutes(a.start) - toMinutes(b.start));
+
+        const spEl = document.getElementById('upcomingSpecialList');
+        if (!specialTasks.length) {
+          spEl.innerHTML = `<p class="text-xs text-slate-400">විශේෂ දින වෙන් කළ වැඩ නැහැ.</p>`;
+        } else {
+          spEl.innerHTML = specialTasks.map(t => `
+            <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-200 flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 text-xs font-bold text-rose-700">
+                  <span>${escapeHtml(t.date)}</span>
+                  <span>•</span>
+                  <span>${format12h(t.start)}</span>
+                </div>
+                <p class="text-sm font-bold text-slate-900 mt-1">${escapeHtml(t.title)}</p>
+                ${t.note ? `<p class="text-xs text-slate-600 mt-1">${escapeHtml(t.note)}</p>` : ''}
+              </div>
+              <button type="button" data-sp-edit="${escapeHtml(t.id)}" class="p-1.5 rounded-lg text-rose-400 hover:text-rose-700 hover:bg-rose-100 shrink-0 transition">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+            </div>
+          `).join('');
+        }
+      }
+
+      function renderWellness() {
+        // Water
+        const count = Number(state.waterByDate[activeDate] || 0);
+        document.getElementById('waterCountLabel').textContent = `${count} / 8`;
+        const drops = [];
+        for (let i = 1; i <= 8; i++) {
+          drops.push(`<button type="button" data-water="${i}" class="h-7 rounded-lg transition border ${i <= count ? 'bg-sky-500 border-sky-600 text-white' : 'bg-white border-sky-200 text-sky-300'} flex items-center justify-center"><i data-lucide="droplet" class="w-3.5 h-3.5"></i></button>`);
+        }
+        document.getElementById('waterDrops').innerHTML = drops.join('');
+
+        // Meals
+        const meals = state.mealsByDate[activeDate] || {};
+        document.getElementById('mealChecks').innerHTML = MEAL_CHECK_ITEMS.map(m => {
+          const checked = !!meals[m.id];
+          return `
+            <button type="button" data-meal="${m.id}"
+              class="flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-semibold transition text-left ${checked ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">
+              <span>${checked ? '✓' : '○'}</span>
+              <span class="truncate">${m.label}</span>
+            </button>
+          `;
+        }).join('');
+
+        // Journal
+        const j = state.journalByDate[activeDate] || { mind: '', good: '' };
+        const mindEl = document.getElementById('journalMind');
+        const goodEl = document.getElementById('journalGood');
+        if (document.activeElement !== mindEl) mindEl.value = j.mind || '';
+        if (document.activeElement !== goodEl) goodEl.value = j.good || '';
+      }
+
+      function renderTimer() {
+        const m = String(Math.floor(timerRemainSec / 60)).padStart(2, '0');
+        const s = String(timerRemainSec % 60).padStart(2, '0');
+        document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+      }
+
+      function renderAll() {
+        renderClockAndNowBanner();
+        renderSchedule();
+        renderStudyTab();
+        renderSpecialTab();
+        renderWellness();
+        renderAlarmSettings();
+        renderTimer();
+        document.getElementById('notifLabel').textContent = state.alertsEnabled ? 'Alerts On' : 'Alerts Off';
+        const btn = document.getElementById('notifToggleBtn');
+        if (state.alertsEnabled) {
+          btn.classList.add('border-emerald-300', 'bg-emerald-50', 'text-emerald-800');
+          btn.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+        } else {
+          btn.classList.remove('border-emerald-300', 'bg-emerald-50', 'text-emerald-800');
+          btn.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+        }
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // Modal helpers
+      function openTaskModal(task = null, presetDate = '') {
+        const modal = document.getElementById('taskModal');
+        document.getElementById('modalTitle').textContent = task ? 'වැඩය සංස්කරණය කරන්න' : 'අලුත් වැඩක් එකතු කරන්න';
+        document.getElementById('editTaskId').value = task ? task.id : '';
+        document.getElementById('taskTitleInput').value = task ? task.title : '';
+        document.getElementById('taskStartInput').value = task ? task.start : '15:00';
+        document.getElementById('taskEndInput').value = task ? task.end : '16:00';
+        document.getElementById('taskCategoryInput').value = task ? task.category : (presetDate ? 'special' : 'work');
+        document.getElementById('taskDateInput').value = task ? (task.date || '') : presetDate;
+        document.getElementById('taskNoteInput').value = task ? (task.note || '') : '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeTaskModal() {
+        const modal = document.getElementById('taskModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      // Event Listeners
+      document.getElementById('activeDateInput').value = activeDate;
+      document.getElementById('activeDateInput').addEventListener('change', (e) => {
+        activeDate = e.target.value || getTodayISO();
+        renderAll();
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+          ['schedule', 'study', 'special', 'focus'].forEach(id => {
+            document.getElementById(`tab-${id}`).classList.toggle('hidden', id !== activeTab);
+          });
+        });
+      });
+
+      document.getElementById('filterContainer').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+        renderSchedule();
+        if (window.lucide) window.lucide.createIcons();
+      });
+
+      document.getElementById('scheduleList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const { action, id } = btn.dataset;
+        if (action === 'toggle') {
+          toggleTaskDone(id);
+        } else if (action === 'edit') {
+          const found = state.tasks.find(t => t.id === id);
+          if (found) openTaskModal(found);
+        } else if (action === 'delete') {
+          state.tasks = state.tasks.filter(t => t.id !== id);
+          saveState();
+          renderAll();
+          showToast('වැඩය ඉවත් කළා.');
+        }
+      });
+
+      document.getElementById('upcomingSpecialList').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-sp-edit]');
+        if (!btn) return;
+        const found = state.tasks.find(t => t.id === btn.dataset.spEdit);
+        if (found) openTaskModal(found);
+      });
+
+      document.getElementById('openAddModalBtn').addEventListener('click', () => openTaskModal());
+      document.getElementById('addSpecialQuickBtn').addEventListener('click', () => openTaskModal(null, activeDate));
+      document.getElementById('closeModalBtn').addEventListener('click', closeTaskModal);
+      document.getElementById('cancelModalBtn').addEventListener('click', closeTaskModal);
+
+      document.getElementById('taskForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editTaskId').value;
+        const newTask = {
+          id: editId || `task_${Date.now()}`,
+          title: document.getElementById('taskTitleInput').value.trim(),
+          start: document.getElementById('taskStartInput').value,
+          end: document.getElementById('taskEndInput').value,
+          category: document.getElementById('taskCategoryInput').value,
+          date: document.getElementById('taskDateInput').value,
+          note: document.getElementById('taskNoteInput').value.trim()
+        };
+        if (editId) {
+          state.tasks = state.tasks.map(t => t.id === editId ? newTask : t);
+          showToast('වැඩය යාවත්කාලීන කළා ✓');
+        } else {
+          state.tasks.push(newTask);
+          showToast('අලුත් වැඩය එකතු කළා ✓');
+        }
+        saveState();
+        closeTaskModal();
+        renderAll();
+      });
+
+      // Reset modal
+      document.getElementById('resetDayBtn').addEventListener('click', () => {
+        const m = document.getElementById('confirmModal');
+        m.classList.remove('hidden'); m.classList.add('flex');
+      });
+      document.getElementById('cancelConfirmBtn').addEventListener('click', () => {
+        const m = document.getElementById('confirmModal');
+        m.classList.add('hidden'); m.classList.remove('flex');
+      });
+      document.getElementById('yesConfirmBtn').addEventListener('click', () => {
+        state.completedByDate[activeDate] = [];
+        saveState();
+        const m = document.getElementById('confirmModal');
+        m.classList.add('hidden'); m.classList.remove('flex');
+        renderAll();
+        showToast('අද දවස අලුතින් Reset කළා.');
+      });
+
+      // Alerts toggle
+      document.getElementById('notifToggleBtn').addEventListener('click', () => {
+        state.alertsEnabled = !state.alertsEnabled;
+        if (state.alertsEnabled) {
+          playChime();
+          try {
+            if ('Notification' in window && Notification.permission === 'default') {
+              Notification.requestPermission().catch(() => {});
+            }
+          } catch (e) {}
+          showToast('වැඩ ආරම්භයේදී ශබ්දය & Alert සක්‍රීයයි ✓');
+        } else {
+          showToast('Alerts අක්‍රීය කළා.');
+        }
+        saveState();
+        renderAll();
+      });
+
+      // Tomorrow list
+      document.getElementById('tomorrowForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('tomorrowInput');
+        const txt = input.value.trim();
+        if (!txt) return;
+        state.tomorrowItems.unshift({ id: `tm_${Date.now()}`, text: txt, done: false });
+        input.value = '';
+        saveState();
+        renderSpecialTab();
+        if (window.lucide) window.lucide.createIcons();
+        showToast('හෙට සැලැස්මට එකතු කළා ✓');
+      });
+
+      document.getElementById('tomorrowList').addEventListener('click', (e) => {
+        const tgl = e.target.closest('[data-tm-toggle]');
+        const del = e.target.closest('[data-tm-del]');
+        if (tgl) {
+          const id = tgl.dataset.tmToggle;
+          state.tomorrowItems = state.tomorrowItems.map(i => i.id === id ? { ...i, done: !i.done } : i);
+          saveState();
+          renderSpecialTab();
+          if (window.lucide) window.lucide.createIcons();
+        } else if (del) {
+          const id = del.dataset.tmDel;
+          state.tomorrowItems = state.tomorrowItems.filter(i => i.id !== id);
+          saveState();
+          renderSpecialTab();
+          if (window.lucide) window.lucide.createIcons();
+        }
+      });
+
+      // Water & Meals
+      document.getElementById('waterPlusBtn').addEventListener('click', () => {
+        const curr = Number(state.waterByDate[activeDate] || 0);
+        state.waterByDate[activeDate] = Math.min(12, curr + 1);
+        saveState();
+        renderWellness();
+        if (window.lucide) window.lucide.createIcons();
+      });
+      document.getElementById('waterMinusBtn').addEventListener('click', () => {
+        const curr = Number(state.waterByDate[activeDate] || 0);
+        state.waterByDate[activeDate] = Math.max(0, curr - 1);
+        saveState();
+        renderWellness();
+        if (window.lucide) window.lucide.createIcons();
+      });
+      document.getElementById('waterDrops').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-water]');
+        if (!btn) return;
+        state.waterByDate[activeDate] = Number(btn.dataset.water);
+        saveState();
+        renderWellness();
+        if (window.lucide) window.lucide.createIcons();
+      });
+      document.getElementById('mealChecks').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-meal]');
+        if (!btn) return;
+        const id = btn.dataset.meal;
+        const curr = state.mealsByDate[activeDate] || {};
+        curr[id] = !curr[id];
+        state.mealsByDate[activeDate] = curr;
+        saveState();
+        renderWellness();
+      });
+
+      // Journal autosave
+      function saveJournal() {
+        state.journalByDate[activeDate] = {
+          mind: document.getElementById('journalMind').value,
+          good: document.getElementById('journalGood').value
+        };
+        saveState();
+        document.getElementById('journalSavedMsg').textContent = '✓ ස්වයංක්‍රීයව Save වුණා';
+      }
+      document.getElementById('journalMind').addEventListener('input', saveJournal);
+      document.getElementById('journalGood').addEventListener('input', saveJournal);
+
+      // Focus timer
+      document.querySelectorAll('.timer-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          clearInterval(timerInterval); timerInterval = null;
+          timerTotalSec = Number(btn.dataset.mins) * 60;
+          timerRemainSec = timerTotalSec;
+          document.getElementById('timerStatus').textContent = 'සූදානම්';
+          renderTimer();
+        });
+      });
+      document.getElementById('timerStartBtn').addEventListener('click', () => {
+        if (timerInterval) return;
+        document.getElementById('timerStatus').textContent = 'අවධානයෙන් ඉන්න... (DND Mode)';
+        timerInterval = setInterval(() => {
+          if (timerRemainSec > 0) {
+            timerRemainSec--;
+            renderTimer();
+          } else {
+            clearInterval(timerInterval); timerInterval = null;
+            document.getElementById('timerStatus').textContent = '✓ කාලය සම්පූර්ණයි!';
+            playChime();
+            showToast('🎉 Focus වාරය සම්පූර්ණයි!');
+          }
+        }, 1000);
+      });
+      document.getElementById('timerPauseBtn').addEventListener('click', () => {
+        clearInterval(timerInterval); timerInterval = null;
+        document.getElementById('timerStatus').textContent = 'නතර කළා';
+      });
+      document.getElementById('timerResetBtn').addEventListener('click', () => {
+        clearInterval(timerInterval); timerInterval = null;
+        timerRemainSec = timerTotalSec;
+        document.getElementById('timerStatus').textContent = 'සූදානම්';
+        renderTimer();
+      });
+
+      // Backup Export / Import
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `my-daya-to-day-backup-${getTodayISO()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup file එක Download වුණා ✓');
+      });
+
+      document.getElementById('importFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (parsed && Array.isArray(parsed.tasks)) {
+              state = { ...defaultState(), ...parsed };
+              saveState();
+              renderAll();
+              showToast('Backup එක සාර්ථකව Restore කළා ✓');
+            } else {
+              showToast('වැරදි Backup file එකක්.');
+            }
+          } catch (err) {
+            showToast('File එක කියවන්න බැරි වුණා.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // --- Repeating Alarm Ring System ---
+      let alarmRepeatTimer = null;
+      let snoozeTimeout = null;
+      let lastAlarmPayload = null;
+
+      function stopAlarmSound() {
+        if (alarmRepeatTimer) { clearInterval(alarmRepeatTimer); alarmRepeatTimer = null; }
+      }
+
+      function triggerAlarmModal(title, timeLabel, body) {
+        lastAlarmPayload = { title, timeLabel, body };
+        document.getElementById('alarmRingTitle').textContent = title;
+        document.getElementById('alarmRingTime').textContent = timeLabel || 'ALARM';
+        document.getElementById('alarmRingBody').textContent = body || '';
+        const modal = document.getElementById('alarmRingModal');
+        modal.classList.remove('hidden'); modal.classList.add('flex');
+        if (window.lucide) window.lucide.createIcons();
+        stopAlarmSound();
+        playChime();
+        alarmRepeatTimer = setInterval(playChime, 2200);
+        try {
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification('my daya to day — Alarm', { body: `${timeLabel}: ${title}` });
+          }
+        } catch (e) {}
+      }
+
+      document.getElementById('alarmDismissBtn').addEventListener('click', () => {
+        stopAlarmSound();
+        const modal = document.getElementById('alarmRingModal');
+        modal.classList.add('hidden'); modal.classList.remove('flex');
+        showToast('Alarm නතර කළා ✓');
+      });
+
+      document.getElementById('alarmSnoozeBtn').addEventListener('click', () => {
+        stopAlarmSound();
+        const modal = document.getElementById('alarmRingModal');
+        modal.classList.add('hidden'); modal.classList.remove('flex');
+        if (snoozeTimeout) clearTimeout(snoozeTimeout);
+        const p = lastAlarmPayload || { title: 'Snoozed Alarm', timeLabel: '5m later', body: 'ආයෙත් පටන් ගන්න!' };
+        snoozeTimeout = setTimeout(() => triggerAlarmModal(p.title, 'SNOOZED (5m)', p.body), 5 * 60 * 1000);
+        showToast('විනාඩි 5කින් ආයෙත් Alarm වෙනවා ⏰');
+      });
+
+      document.getElementById('testAlarmBtn').addEventListener('click', () => {
+        triggerAlarmModal('Test Alarm — my daya to day', 'TEST', 'ඔයාගේ Notification Alarm හරියටම වැඩ කරනවා! Stop හෝ Snooze ඔබන්න.');
+      });
+
+      document.getElementById('wakeAlarmTimeInput').addEventListener('change', (e) => {
+        state.wakeAlarmTime = e.target.value || '06:45';
+        saveState();
+        showToast(`Wake-up alarm: ${format12h(state.wakeAlarmTime)}`);
+      });
+
+      document.getElementById('alarmOffsetSelect').addEventListener('change', (e) => {
+        state.alarmOffsetMins = Number(e.target.value || 0);
+        saveState();
+        showToast('Reminder වේලාව යාවත්කාලීන කළා ✓');
+      });
+
+      document.getElementById('wakeAlarmToggleBtn').addEventListener('click', () => {
+        state.wakeAlarmEnabled = !state.wakeAlarmEnabled;
+        saveState();
+        renderAlarmSettings();
+        showToast(state.wakeAlarmEnabled ? 'Wake-up Alarm සක්‍රීයයි ⏰' : 'Wake-up Alarm අක්‍රීය කළා.');
+      });
+
+      function renderAlarmSettings() {
+        document.getElementById('wakeAlarmTimeInput').value = state.wakeAlarmTime || '06:45';
+        document.getElementById('alarmOffsetSelect').value = String(state.alarmOffsetMins || 0);
+        document.getElementById('wakeAlarmStatus').textContent = state.wakeAlarmEnabled ? `On (${format12h(state.wakeAlarmTime || '06:45')})` : 'Off';
+        const btn = document.getElementById('wakeAlarmToggleBtn');
+        btn.textContent = state.wakeAlarmEnabled ? 'On' : 'Off';
+        if (state.wakeAlarmEnabled) {
+          btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold transition';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg bg-slate-200 text-slate-700 text-xs font-bold transition';
+        }
+      }
+
+      // --- Repeat Subjects 4-Week Tracker ---
+      const STUDY_SUBJECTS = [
+        { code: 'SOCI 18214', group: 'Sociology' },
+        { code: 'SOCI 18224', group: 'Sociology' },
+        { code: 'SOCI 28224', group: 'Sociology' },
+        { code: 'HIST 28214', group: 'History' },
+        { code: 'HIST 28224', group: 'History' }
+      ];
+      const WEEK_LABELS = ['සතිය 1: Syllabus', 'සතිය 2: කෙටි සටහන්', 'සතිය 3: Past Papers', 'සතිය 4: පුනරීක්ෂණය'];
+
+      function renderStudyTab() {
+        const examInput = document.getElementById('examDateInput');
+        examInput.value = state.examDate || '';
+        const badge = document.getElementById('examCountdownBadge');
+        if (state.examDate) {
+          const today = new Date(getTodayISO() + 'T00:00:00');
+          const ex = new Date(state.examDate + 'T00:00:00');
+          const diff = Math.ceil((ex - today) / (1000 * 60 * 60 * 24));
+          badge.textContent = diff > 0 ? `දින ${diff}ක් ඉතිරියි` : (diff === 0 ? 'අද Exam දිනය! ජය වේවා!' : 'Exam දිනය පසු විය');
+        } else {
+          badge.textContent = 'Exam දිනය තෝරන්න';
+        }
+
+        const grid = document.getElementById('subjectTrackerGrid');
+        grid.innerHTML = STUDY_SUBJECTS.map(sub => {
+          const arr = (state.studyProgress && state.studyProgress[sub.code]) || [false, false, false, false];
+          const done = arr.filter(Boolean).length;
+          const pct = Math.round((done / 4) * 100);
+          return `
+            <div class="glass-card rounded-2xl p-4 shadow-sm space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${sub.code}</h3>
+                  <p class="text-[11px] font-semibold text-indigo-600">${sub.group}</p>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">${pct}%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-indigo-600 to-emerald-500 rounded-full transition-all" style="width:${pct}%"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                ${WEEK_LABELS.map((lbl, idx) => `
+                  <button type="button" data-sub="${sub.code}" data-wk="${idx}"
+                    class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl border text-[11px] font-semibold text-left transition ${arr[idx] ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">
+                    <span>${arr[idx] ? '✓' : '○'}</span>
+                    <span class="truncate">${lbl}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('subjectTrackerGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-sub]');
+        if (!btn) return;
+        const code = btn.dataset.sub;
+        const wk = Number(btn.dataset.wk);
+        if (!state.studyProgress) state.studyProgress = {};
+        if (!state.studyProgress[code]) state.studyProgress[code] = [false, false, false, false];
+        state.studyProgress[code][wk] = !state.studyProgress[code][wk];
+        saveState();
+        renderStudyTab();
+      });
+
+      document.getElementById('examDateInput').addEventListener('change', (e) => {
+        state.examDate = e.target.value || '';
+        saveState();
+        renderStudyTab();
+      });
+
+      // --- Export .ics Calendar File with VALARM Notifications ---
+      document.getElementById('exportIcsBtn').addEventListener('click', () => {
+        const pad = n => String(n).padStart(2, '0');
+        const fmtDate = (iso) => iso.replace(/-/g, '');
+        const today = getTodayISO();
+        const lines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//my daya to day//Schedule Alarms//EN',
+          'CALSCALE:GREGORIAN',
+          'X-WR-CALNAME:my daya to day',
+          'X-WR-TIMEZONE:Asia/Colombo'
+        ];
+        const alarmMins = Number(state.alarmOffsetMins || 0);
+        state.tasks.forEach((t, i) => {
+          const baseDate = t.date || today;
+          const [sh, sm] = (t.start || '08:00').split(':').map(Number);
+          const [eh, em] = (t.end || '09:00').split(':').map(Number);
+          let endDate = baseDate;
+          if (eh * 60 + em <= sh * 60 + sm) {
+            const dObj = new Date(baseDate + 'T00:00:00');
+            dObj.setDate(dObj.getDate() + 1);
+            endDate = `${dObj.getFullYear()}-${pad(dObj.getMonth() + 1)}-${pad(dObj.getDate())}`;
+          }
+          const dtStart = `${fmtDate(baseDate)}T${pad(sh)}${pad(sm)}00`;
+          const dtEnd = `${fmtDate(endDate)}T${pad(eh)}${pad(em)}00`;
+          lines.push('BEGIN:VEVENT');
+          lines.push(`UID:mydayatoday-${t.id || i}@local`);
+          lines.push(`DTSTART;TZID=Asia/Colombo:${dtStart}`);
+          lines.push(`DTEND;TZID=Asia/Colombo:${dtEnd}`);
+          lines.push(`SUMMARY:${(t.title || '').replace(/[\r\n,;]/g, ' ')}`);
+          if (t.note) lines.push(`DESCRIPTION:${(t.note || '').replace(/[\r\n,;]/g, ' ')}`);
+          if (!t.date) lines.push('RRULE:FREQ=DAILY');
+          lines.push('BEGIN:VALARM');
+          lines.push(`TRIGGER:-PT${alarmMins}M`);
+          lines.push('ACTION:DISPLAY');
+          lines.push(`DESCRIPTION:${(t.title || 'Alarm').replace(/[\r\n,;]/g, ' ')}`);
+          lines.push('END:VALARM');
+          lines.push('END:VEVENT');
+        });
+        lines.push('END:VCALENDAR');
+        const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `my-daya-to-day-alarms-${today}.ics`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('.ics Alarm File එක Download වුණා ✓ (Apple/Google Calendar එකට Import කරන්න)');
+      });
+
+      // iOS Install modal
+      const iosModal = document.getElementById('iosModal');
+      document.getElementById('iosInstallBtn').addEventListener('click', () => {
+        iosModal.classList.remove('hidden'); iosModal.classList.add('flex');
+        if (window.lucide) window.lucide.createIcons();
+      });
+      const closeIos = () => { iosModal.classList.add('hidden'); iosModal.classList.remove('flex'); };
+      document.getElementById('closeIosModalBtn').addEventListener('click', closeIos);
+      document.getElementById('okIosModalBtn').addEventListener('click', closeIos);
+
+      // Init & tick
+      renderAll();
+      setInterval(renderClockAndNowBanner, 15000);
+    })();
+  </script>
+</body>
+</html>
